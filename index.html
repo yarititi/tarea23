@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - Aplicación Meteorológica</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cloud-sun"></i> Weather App</h1>
+            <p class="subtitle">Consulta el clima actual y pronóstico en cualquier lugar</p>
+        </header>
+
+        <main>
+            <div class="weather-app">
+                <div class="search-section">
+                    <div class="search-container">
+                        <div class="input-group">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="locationInput" placeholder="Introduce una ciudad o ubicación (ej: Madrid, Spain)" autocomplete="off">
+                            <button id="searchBtn" class="btn btn-primary">
+                                <i class="fas fa-search"></i> Buscar
+                            </button>
+                        </div>
+                        <button id="useLocationBtn" class="btn btn-secondary">
+                            <i class="fas fa-location-arrow"></i> Usar mi ubicación
+                        </button>
+                    </div>
+                    
+                    <div class="search-info">
+                        <p><i class="fas fa-info-circle"></i> Ejemplos: "New York", "London, UK", "Tokyo, Japan"</p>
+                    </div>
+                </div>
+
+                <div id="loading" class="loading-container">
+                    <div class="loading-spinner">
+                        <div class="spinner"></div>
+                        <p>Cargando datos meteorológicos...</p>
+                    </div>
+                </div>
+
+                <div id="errorContainer" class="error-container">
+                    <!-- Los mensajes de error se mostrarán aquí -->
+                </div>
+
+                <div id="weatherContent" class="weather-content">
+                    <div class="current-weather">
+                        <div class="location-info">
+                            <h2 id="locationName">Ciudad, País</h2>
+                            <p id="currentDate">Fecha actual</p>
+                            <div class="weather-description">
+                                <i id="weatherIcon" class="fas fa-sun"></i>
+                                <span id="weatherDescription">Soleado</span>
+                            </div>
+                        </div>
+                        
+                        <div class="weather-stats">
+                            <div class="stat-card main-temp">
+                                <div class="stat-label">Temperatura</div>
+                                <div class="stat-value">
+                                    <span id="currentTemp">24</span>°C
+                                </div>
+                                <div class="temp-range">
+                                    <span id="minTemp">18</span>° / <span id="maxTemp">28</span>°
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-wind"></i>
+                                </div>
+                                <div class="stat-label">Viento</div>
+                                <div class="stat-value" id="windSpeed">12 km/h</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="stat-label">Humedad</div>
+                                <div class="stat-value" id="humidity">65%</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-cloud-rain"></i>
+                                </div>
+                                <div class="stat-label">Prob. Lluvia</div>
+                                <div class="stat-value" id="precipitation">10%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="time-navigation">
+                        <button id="prev24Btn" class="btn-time">
+                            <i class="fas fa-chevron-left"></i> 24 horas antes
+                        </button>
+                        <div class="time-label">
+                            <i class="fas fa-clock"></i> Pronóstico de 24 horas
+                        </div>
+                        <button id="next24Btn" class="btn-time">
+                            24 horas después <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="hourly-forecast">
+                        <div id="hourlyContainer" class="hourly-container">
+                            <!-- Los datos horarios se insertarán aquí dinámicamente -->
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button id="refreshBtn" class="btn btn-primary">
+                            <i class="fas fa-sync-alt"></i> Actualizar datos
+                        </button>
+                        <button id="toggleUnitBtn" class="btn btn-secondary">
+                            <i class="fas fa-temperature-high"></i> Cambiar a °F
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Proyecto 23: Weather App | Usando Visual Crossing Weather API | <span id="currentYear"></span></p>
+            <p class="api-info">Datos meteorológicos proporcionados por <a href="https://www.visualcrossing.com/" target="_blank">Visual Crossing</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
